@@ -267,6 +267,7 @@ const THEMES = {
 };
 const ORDER = ["astrophysics","travel","cinema","coffee","sports","tech","perfumes"];
 const LABEL = { astrophysics:"Astrophysics", travel:"Travel", cinema:"Cinema", coffee:"Coffee", sports:"Sports", tech:"Tech", perfumes:"Perfumes", misc:"Misc" };
+const EXTERNAL = { cinema: "https://reviews.dhruvchopra.info" };
 
 /* ===================== BESPOKE PAGE REGISTRY =====================
    A subject with an entry here opens its dedicated immersive page in the
@@ -352,7 +353,7 @@ ORDER.forEach((key,i)=>{
   const t = THEMES[key];
   const a = document.createElement("a");
   a.className = "cat";
-  a.href = hashFor(BESPOKE[key] ? {view:"bespoke",key} : {view:"world",key});
+  a.href = EXTERNAL[key] || hashFor(BESPOKE[key] ? {view:"bespoke",key} : {view:"world",key});
   a.style.animationDelay = (.05 + i*.07)+"s, "+(i*.4)+"s";
   a.innerHTML = `<span class="word">${t.word}<span class="glyph">${t.glyph}</span></span><span class="teaser">${t.teaser}</span>`;
   constellation.appendChild(a);
@@ -394,6 +395,7 @@ function parseHash(){
   if(seg[0]==="notebook") return {view:"notebook", filter:seg[1]||"all"};
   if(seg[0]==="post") return {view:"reader", slug:seg[1]};
   const key = seg[0];
+  if(EXTERNAL[key]){ location.replace(EXTERNAL[key]); return {view:"hub"}; }
   if(THEMES[key] && key!=="hub" && key!=="notebook") return BESPOKE[key] ? {view:"bespoke",key} : {view:"world",key};
   return {view:"hub"};
 }
